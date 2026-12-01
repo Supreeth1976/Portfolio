@@ -108,11 +108,11 @@ export function Hero() {
               >
                 <Split text="The Interesting Part Comes *Before* the Code" by="word" />
               </h2>
-              <p className="fade-in mt-6 max-w-[46ch] text-[15px] leading-relaxed text-muted sm:text-base" style={{ "--d": "450ms" } as CSSProperties}>
+              <p className="hero-para fade-in mt-6 max-w-[46ch] text-[15px] leading-relaxed text-muted sm:text-base" style={{ "--d": "450ms" } as CSSProperties}>
                 Deciding where AI genuinely helps, and where plain, reliable software is the better answer. Then building it so it holds up in
                 production.
               </p>
-              <div className="fade-in mt-7 flex flex-wrap gap-3" style={{ "--d": "600ms" } as CSSProperties}>
+              <div className="hero-ctas fade-in mt-7 flex flex-wrap gap-3" style={{ "--d": "600ms" } as CSSProperties}>
                 <button type="button" onClick={() => scrollToId("work")} className="btn btn-solid">
                   See the work <span className="ring" />
                 </button>
@@ -125,7 +125,7 @@ export function Hero() {
               <div className="wipe">
                 <AgentConsole />
               </div>
-              <p className="fade-in mt-3 text-[13px] text-subtle" style={{ "--d": "700ms" } as CSSProperties}>
+              <p className="hero-note fade-in mt-3 text-[13px] text-subtle" style={{ "--d": "700ms" } as CSSProperties}>
                 A live replay of my case studies.{" "}
                 <Link href="/#work" onClick={(e) => (e.preventDefault(), scrollToId("work"))} className="ulink-on text-muted">
                   Browse all six

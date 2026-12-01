@@ -598,10 +598,30 @@ html.theme-vt::view-transition-new(root) {
   justify-content: flex-end;
   justify-content: safe flex-end;
 }
-/* Short phone screens: drop the live console from the hero (the case list follows right after) */
+/*
+ * Short phone screens: keep the live console, but compact (latest lines only),
+ * and drop the paragraph and footnote so the whole scene fits below the header.
+ */
 @media (max-width: 767px) and (max-height: 800px) {
-  .hero-console {
+  .hero-para,
+  .hero-note {
     display: none;
+  }
+  /* very small phones: the buttons go too (CV is in the header, the work is one scroll away) */
+  @media (max-height: 640px) {
+    .hero-ctas {
+      display: none;
+    }
+  }
+  /* compact console: newest lines stay visible at the bottom */
+  .hero-console .term {
+    height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-console .term > * {
+    flex-shrink: 0; /* lines keep their height; older ones scroll off the top */
   }
 }
 

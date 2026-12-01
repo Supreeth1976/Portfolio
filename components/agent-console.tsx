@@ -55,7 +55,7 @@ export function AgentConsole() {
       className="group block border border-line-2 bg-card/75 backdrop-blur-xl transition-[border-color] duration-500 hover:border-fg/40"
     >
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-        <span className="label !tracking-[0.14em] text-fg">{c.company}</span>
+        <span className="label shrink-0 whitespace-nowrap !tracking-[0.14em] text-fg">{c.company}</span>
         <span className="idx truncate">/ {c.slug}</span>
         <span className="ml-auto flex shrink-0 items-center gap-2 idx !text-ok">
           <span className="pulse-dot" /> live
@@ -67,10 +67,12 @@ export function AgentConsole() {
       </div>
       <div className="relative flex items-center justify-between border-t border-line px-4 py-3 text-[13px]">
         <span className="absolute top-[-1px] left-0 h-px bg-accent transition-[width] duration-500" style={{ width: `${pct}%` }} />
-        <span className="text-muted">
+        <span className="min-w-0 truncate text-muted">
           Replaying <span className="text-fg">{c.label}</span>
         </span>
-        <span className="label !tracking-[0.14em] text-fg transition-transform duration-500 group-hover:translate-x-1">Open case →</span>
+        <span className="label ml-3 shrink-0 whitespace-nowrap !tracking-[0.14em] text-fg transition-transform duration-500 group-hover:translate-x-1">
+          Open Case →
+        </span>
       </div>
     </Link>
   );
