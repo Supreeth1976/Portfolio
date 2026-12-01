@@ -589,6 +589,22 @@ html.theme-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/*
+ * Hero scene 2 sits at the bottom of the screen. If it is taller than the visible area
+ * (phones with browser toolbars showing), "safe" alignment starts it from the top instead,
+ * so the heading never slides up under the fixed header.
+ */
+.hero-fit {
+  justify-content: flex-end;
+  justify-content: safe flex-end;
+}
+/* Short phone screens: drop the live console from the hero (the case list follows right after) */
+@media (max-width: 767px) and (max-height: 800px) {
+  .hero-console {
+    display: none;
+  }
+}
+
 /* Film grain over the backdrop so large flat areas feel like material, not empty screen */
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

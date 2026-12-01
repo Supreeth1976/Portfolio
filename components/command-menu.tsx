@@ -92,8 +92,10 @@ export function CommandMenu() {
   function pick(i: number) {
     const it = shown[i];
     if (!it) return;
-    if (it.hint !== "copy") setOpen(false);
-    it.run();
+    if (it.hint === "copy") return it.run();
+    setOpen(false);
+    // Run after the menu has closed: while open it locks page scrolling, which would swallow a jump.
+    setTimeout(it.run, 80);
   }
 
   if (!open) return null;

@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { getLenis, setLenis } from "@/lib/scroll";
+import { getLenis, scrollToId, setLenis } from "@/lib/scroll";
 
 /** Inertial scrolling for wheel/trackpad. Touch keeps native scrolling. Off for reduced motion. */
 export function SmoothScroll() {
@@ -26,18 +26,12 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // New page: recompute the scroll height and start at the top (or at the hash target).
+  // New page: recompute the scroll height and start at the top, or just below the header at the hash target.
   useEffect(() => {
-    const lenis = getLenis();
-    if (!lenis) return;
-    lenis.resize();
+    getLenis()?.resize();
     const id = location.hash.slice(1);
-    if (id) {
-      const el = document.getElementById(id);
-      if (el) requestAnimationFrame(() => lenis.scrollTo(el, { immediate: true, offset: -72 }));
-    } else {
-      lenis.scrollTo(0, { immediate: true });
-    }
+    if (id && document.getElementById(id)) requestAnimationFrame(() => scrollToId(id, true));
+    else getLenis()?.scrollTo(0, { immediate: true });
   }, [pathname]);
 
   return null;

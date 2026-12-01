@@ -10,15 +10,16 @@ export function getLenis() {
   return lenis;
 }
 
-/** Smoothly scroll to an element id (e.g. "work"), accounting for the fixed header. */
-export function scrollToId(id: string) {
+/** Header height from CSS (72px desktop, 60px phones). */
+export const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--head")) || 72;
+
+/** Scroll to an element id (e.g. "work") so it starts just below the fixed header. */
+export function scrollToId(id: string, immediate = false) {
   const el = id === "top" ? null : document.getElementById(id);
-  const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--head")) || 72;
+  const top = el ? el.getBoundingClientRect().top + scrollY - headerHeight() : 0;
   if (lenis) {
-    lenis.scrollTo(el ?? 0, { offset: el ? -head : 0, duration: 1.6 });
-  } else if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
+    lenis.scrollTo(top, { duration: 1.6, immediate });
   } else {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
   }
 }

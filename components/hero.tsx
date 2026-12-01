@@ -49,7 +49,7 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-bg/70 to-transparent" />
 
         {/* ---------- scene 1: name ---------- */}
-        <div className="slide absolute inset-0 flex flex-col justify-between pt-[calc(var(--head)+28px)] pb-10 sm:pb-14" data-state={s0}>
+        <div className="slide absolute inset-0 flex flex-col justify-between gap-8 pt-[calc(var(--head)+28px)] pb-10 sm:pb-14" data-state={s0}>
           <div className="frame cols gap-y-5">
             {[
               ["01", "Role", "AI Engineer"],
@@ -98,7 +98,7 @@ export function Hero() {
         </div>
 
         {/* ---------- scene 2: point of view + live console ---------- */}
-        <div className="slide absolute inset-0 flex flex-col justify-end pt-[calc(var(--head)+24px)] pb-10 sm:pb-14" data-state={s1}>
+        <div className="slide hero-fit absolute inset-0 flex flex-col pt-[calc(var(--head)+24px)] pb-10 sm:pb-14" data-state={s1}>
           <div className="frame cols items-end gap-y-8">
             <div className="cell col-span-2">
               <p className="label fade-in text-muted">How I Think</p>
@@ -121,7 +121,7 @@ export function Hero() {
                 </a>
               </div>
             </div>
-            <div className="cell col-span-2 lg:col-span-2 lg:pl-[calc(var(--pad)*2)]">
+            <div className="hero-console cell col-span-2 lg:col-span-2 lg:pl-[calc(var(--pad)*2)]">
               <div className="wipe">
                 <AgentConsole />
               </div>
